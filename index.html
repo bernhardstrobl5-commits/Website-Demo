@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Restaurant Showcase</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0b0b0b;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .container {
+      width: min(1200px, 90%);
+      margin: auto;
+    }
+
+    /* HERO */
+    .hero {
+      height: 100vh;
+      background:
+        linear-gradient(rgba(0,0,0,.6), rgba(0,0,0,.6)),
+        url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1600&auto=format&fit=crop') center/cover;
+      display: flex;
+      flex-direction: column;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 30px 0;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 40px;
+      list-style: none;
+    }
+
+    nav a {
+      color: #ddd;
+      text-decoration: none;
+      text-transform: uppercase;
+      font-size: .8rem;
+      letter-spacing: 2px;
+      transition: .3s;
+    }
+
+    nav a:hover {
+      color: white;
+    }
+
+    .hero-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .hero-subtitle {
+      letter-spacing: 8px;
+      text-transform: uppercase;
+      color: #ccc;
+      margin-bottom: 20px;
+      font-size: .9rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(3rem, 8vw, 6rem);
+      font-weight: 300;
+      line-height: 1.1;
+      max-width: 1000px;
+    }
+
+    .hero p {
+      margin-top: 30px;
+      max-width: 700px;
+      color: #ccc;
+      line-height: 1.8;
+      font-size: 1.1rem;
+    }
+
+    .hero-buttons {
+      margin-top: 40px;
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn {
+      padding: 16px 34px;
+      border-radius: 100px;
+      border: none;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: .8rem;
+      transition: .3s;
+    }
+
+    .btn-primary {
+      background: white;
+      color: black;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,.3);
+      color: white;
+    }
+
+    .btn-secondary:hover {
+      background: white;
+      color: black;
+    }
+
+    /* ABOUT */
+    .about {
+      padding: 120px 0;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 80px;
+      align-items: center;
+    }
+
+    .section-tag {
+      text-transform: uppercase;
+      letter-spacing: 5px;
+      color: #777;
+      margin-bottom: 20px;
+      font-size: .8rem;
+    }
+
+    .section-title {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 300;
+      line-height: 1.2;
+      margin-bottom: 30px;
+    }
+
+    .about p {
+      color: #bcbcbc;
+      line-height: 1.9;
+      margin-bottom: 20px;
+    }
+
+    .about-image {
+      position: relative;
+    }
+
+    .about-image img {
+      height: 650px;
+      border-radius: 30px;
+    }
+
+    .floating-card {
+      position: absolute;
+      bottom: -30px;
+      left: -30px;
+      background: #111;
+      padding: 30px;
+      border-radius: 24px;
+      border: 1px solid rgba(255,255,255,.08);
+      max-width: 280px;
+    }
+
+    .floating-card h3 {
+      font-size: 3rem;
+      font-weight: 300;
+      margin-bottom: 10px;
+    }
+
+    .floating-card p {
+      color: #999;
+      font-size: .9rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    /* CARDS */
+    .menu {
+      background: #101010;
+      padding: 120px 0;
+    }
+
+    .menu-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 40px;
+      margin-bottom: 60px;
+      flex-wrap: wrap;
+    }
+
+    .menu-header p {
+      max-width: 500px;
+      color: #aaa;
+      line-height: 1.8;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+
+    .card {
+      background: #0b0b0b;
+      border-radius: 28px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.05);
+      transition: .4s;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      border-color: rgba(255,255,255,.2);
+    }
+
+    .card img {
+      height: 320px;
+      transition: .6s;
+    }
+
+    .card:hover img {
+      transform: scale(1.05);
+    }
+
+    .card-content {
+      padding: 30px;
+    }
+
+    .card-content h3 {
+      font-size: 1.7rem;
+      font-weight: 300;
+      margin-bottom: 15px;
+    }
+
+    .card-content p {
+      color: #aaa;
+      line-height: 1.8;
+    }
+
+    /* EXPERIENCE */
+    .experience {
+      padding: 120px 0;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 80px;
+      align-items: center;
+    }
+
+    .experience-item {
+      border-bottom: 1px solid rgba(255,255,255,.1);
+      padding-bottom: 35px;
+      margin-bottom: 35px;
+    }
+
+    .experience-item:last-child {
+      border: none;
+      margin-bottom: 0;
+    }
+
+    .experience-item h3 {
+      font-size: 2rem;
+      font-weight: 300;
+      margin: 15px 0;
+    }
+
+    .experience-item p {
+      color: #aaa;
+      line-height: 1.8;
+    }
+
+    .experience-image img {
+      height: 700px;
+      border-radius: 30px;
+    }
+
+    /* CTA */
+    .cta {
+      padding-bottom: 120px;
+    }
+
+    .cta-box {
+      background: linear-gradient(135deg, #1b1b1b, #111);
+      padding: 100px 50px;
+      border-radius: 40px;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,.08);
+    }
+
+    .cta-box p {
+      color: #aaa;
+      max-width: 700px;
+      margin: 30px auto 40px;
+      line-height: 1.8;
+      font-size: 1.1rem;
+    }
+
+    footer {
+      border-top: 1px solid rgba(255,255,255,.08);
+      padding: 30px;
+      text-align: center;
+      color: #777;
+      font-size: .9rem;
+    }
+
+    /* RESPONSIVE */
+    @media(max-width: 1000px) {
+      .about,
+      .experience,
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .about-image img,
+      .experience-image img {
+        height: auto;
+      }
+
+      nav ul {
+        display: none;
+      }
+    }
+
+    @media(max-width: 600px) {
+      .hero h1 {
+        font-size: 3rem;
+      }
+
+      .cta-box {
+        padding: 70px 25px;
+      }
+
+      .floating-card {
+        position: relative;
+        left: 0;
+        bottom: 0;
+        margin-top: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <nav>
+        <div class="logo">Restaurant</div>
+
+        <ul>
+          <li><a href="#about">Über Uns</a></li>
+          <li><a href="#menu">Highlights</a></li>
+          <li><a href="#experience">Erlebnis</a></li>
+          <li><a href="#contact">Kontakt</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="hero-content container">
+      <div class="hero-subtitle">Modern • Elegant • Premium</div>
+
+      <h1>Fine Dining trifft auf modernes Webdesign.</h1>
+
+      <p>
+        Eine hochwertige Onepager-Website als Showcase für moderne Gastronomie,
+        starke Markenauftritte und stilvolle digitale Präsentationen.
+      </p>
+
+      <div class="hero-buttons">
+        <button class="btn btn-primary">Tisch reservieren</button>
+        <button class="btn btn-secondary">Speisekarte ansehen</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about container" id="about">
+    <div>
+      <div class="section-tag">Über das Konzept</div>
+
+      <h2 class="section-title">
+        Zeitloses Design für moderne Gastronomie.
+      </h2>
+
+      <p>
+        Dieser Onepager kombiniert elegante Typografie, moderne Layouts
+        und hochwertige Bildsprache, um Restaurants digital hochwertig zu präsentieren.
+      </p>
+
+      <p>
+        Ideal als Portfolio-Projekt oder Werbeseite für potenzielle Kunden.
+        Fokus auf Atmosphäre, Luxus und starke visuelle Wirkung.
+      </p>
+    </div>
+
+    <div class="about-image">
+      <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?q=80&w=1600&auto=format&fit=crop" alt="Restaurant Interior">
+
+      <div class="floating-card">
+        <h3>10+</h3>
+        <p>Premium Sections & moderne Komponenten</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARDS -->
+  <section class="menu" id="menu">
+    <div class="container">
+      <div class="menu-header">
+        <div>
+          <div class="section-tag">Signature Highlights</div>
+          <h2 class="section-title">Kulinarische Impressionen.</h2>
+        </div>
+
+        <p>
+          Große Bilder, elegante Kartenlayouts und moderne Animationen sorgen
+          für einen hochwertigen digitalen Auftritt.
+        </p>
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1200&auto=format&fit=crop" alt="Food">
+
+          <div class="card-content">
+            <h3>Seasonal Creation</h3>
+            <p>Moderne Präsentation mit minimalistischer Premium-Ästhetik.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=1200&auto=format&fit=crop" alt="Food">
+
+          <div class="card-content">
+            <h3>Chef Experience</h3>
+            <p>Hochwertige Food-Fotografie für maximale Wirkung.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?q=80&w=1200&auto=format&fit=crop" alt="Food">
+
+          <div class="card-content">
+            <h3>Signature Atmosphere</h3>
+            <p>Perfekt für Branding, Marketing und Kundengewinnung.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="experience container" id="experience">
+    <div>
+      <div class="experience-item">
+        <div class="section-tag">Design Fokus</div>
+        <h3>Luxuriöse Markenwirkung</h3>
+        <p>
+          Fokus auf hochwertige Bildsprache, starke Typografie
+          und moderne Nutzerführung.
+        </p>
+      </div>
+
+      <div class="experience-item">
+        <div class="section-tag">Performance</div>
+        <h3>Responsive & modern</h3>
+        <p>
+          Optimiert für Desktop, Tablet und Mobile — perfekt für moderne Kundenansprache.
+        </p>
+      </div>
+
+      <div class="experience-item">
+        <div class="section-tag">Ziel</div>
+        <h3>Showcase & Werbung</h3>
+        <p>
+          Ideal, um potenziellen Kunden zu zeigen,
+          wie hochwertig moderne Restaurant-Websites wirken können.
+        </p>
+      </div>
+    </div>
+
+    <div class="experience-image">
+      <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1600&auto=format&fit=crop" alt="Restaurant">
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta container">
+    <div class="cta-box">
+      <div class="section-tag">Premium Web Experience</div>
+
+      <h2 class="section-title">
+        Ein moderner Webauftritt kann Atmosphäre fühlbar machen.
+      </h2>
+
+      <p>
+        Dieses Projekt dient als visuelles Showcase für hochwertige Restaurant-Websites
+        und modernes digitales Branding.
+      </p>
+
+      <button class="btn btn-primary">Projekt anfragen</button>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contact">
+    Modern Restaurant Showcase — Onepager Demo
+  </footer>
+
+</body>
+</html>
